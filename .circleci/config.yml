@@ -1,0 +1,19 @@
+﻿version: 2.1
+
+jobs:
+  build-and-test:
+    docker:
+      - image: cimg/android:2024.11.1
+    steps:
+      - checkout
+      - run:
+          name: Donner les permissions à gradlew
+          command: chmod +x gradlew
+      - run:
+          name: Compiler et exécuter les tests unitaires
+          command: ./gradlew testDebugUnitTest assembleDebug
+
+workflows:
+  build-workflow:
+    jobs:
+      - build-and-test
